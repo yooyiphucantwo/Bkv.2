@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Sinh nhật Vy</title>
+<link rel="stylesheet" href="./css/style.css">
+<script>
+// Classic script: must run before modules so load and syntax errors are visible.
+window.showError = function (msg) {
+  var box = document.getElementById('errors');
+  if (!box) { addEventListener('DOMContentLoaded', function () { showError(msg); }); return; }
+  box.style.display = 'block';
+  box.querySelector('pre').textContent += msg + '\n';
+};
+addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t !== window && (t.src || t.href)) showError('Không tải được: ' + (t.src || t.href));
+  else showError((e.message || 'Lỗi') + ' @ ' + (e.filename || '?') + ':' + (e.lineno || 0));
+}, true);
+addEventListener('unhandledrejection', function (e) { showError(String(e.reason && e.reason.stack || e.reason)); });
+(function () {
+  var log = console.error;
+  console.error = function () { showError([].join.call(arguments, ' ')); log.apply(console, arguments); };
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="touch"></div>
+<div id="hud">
+  <div id="clock"></div>
+  <button id="skip">Tua giờ</button>
+  <button id="openMenu">Menu</button>
+  <div id="fps"></div>
+  <div id="cross"></div>
+  <div id="toast"></div>
+  <div id="fist">👊</div>
+  <div id="stick"><i></i></div>
+  <button id="action" hidden></button>
+  <button id="run">Chạy</button>
+  <button id="jump">Nhảy</button>
+  <button id="punch">Đấm yêu</button>
+</div>
+<div id="menu">
+  <div class="panel">
+    <h1>Sinh nhật Vy</h1>
+    <button id="play">Bắt đầu</button>
+    <label>Đồ họa <select id="quality"><option value="low">Thấp</option><option value="medium">Vừa</option><option value="high">Cao</option></select></label>
+    <label>Độ nhạy <input id="sensitivity" type="range" min="0.4" max="2" step="0.1"></label>
+    <label>Âm lượng <input id="volume" type="range" min="0" max="1" step="0.05"></label>
+    <label>Trò chuyện <input id="chat" type="checkbox"></label>
+    <label>Hiện FPS <input id="showFps" type="checkbox"></label>
+  </div>
+</div>
+<div id="rotate">Xoay ngang điện thoại nhé 📱</div>
+<div id="errors"><button onclick="this.parentNode.style.display='none'">Đóng</button><pre></pre></div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
